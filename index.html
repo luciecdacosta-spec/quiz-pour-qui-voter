@@ -2189,7 +2189,6 @@ function showFinalistResult(){
 function fiveResults(){
  const scores=ordered27.map(fiveScore);
  const ranked=scores.filter(x=>x.known===5).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name,'fr'));
- const others=scores.filter(x=>x.known<5);
  function card(x,title){
   return '<details class="entry98"><summary>'+title+'</summary>'+x.rows.map(r=>'<p><b>'+fiveLabel(r.label)+'</b> · '+(r.hit?'Accord':r.known?'Proposition non cochée':'Sans opinion')+'</p>'+fiveSources(r)).join('')+'</details>';
  }
@@ -2197,7 +2196,6 @@ function fiveResults(){
  const rank=1+ranked.filter(y=>y.points>x.points).length,tied=ranked.filter(y=>y.points===x.points).length>1;
  return card(x,rank+'. '+safe55(x.name)+' · '+x.points+'/5'+(tied?' · ex æquo':''));
  }).join('')||'<p>Aucune note complète pour ces réponses.</p>')+
- (others.length?'<h3>Sans note sur 5</h3>'+others.map(x=>card(x,safe55(x.name)+' · '+(x.documented<5?x.documented+'/5 positions documentées':x.known+'/5 réponses avec avis'))).join(''):'')+
  '<button onclick="chooseFinalists(true)">Comparer deux ou trois candidats</button><button onclick="fiveState.done=false;fiveState.page=0;fiveSave();fiveQuiz()">Modifier mes réponses</button><button onclick="fiveReset()">Recommencer</button><button onclick="home()">Accueil</button></section>';
 }
 function fiveReset(){
