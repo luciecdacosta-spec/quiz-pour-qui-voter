@@ -743,6 +743,7 @@ function fiveSources(row){
  return '<p>'+(row.body?safe55(row.body)+' ':'')+'<a target="_blank" rel="noopener noreferrer" href="'+safe55(row.url)+'">Consulter la source</a><br><small>'+safe55(row.date?'Publication · '+row.date:'Date de publication non précisée')+' · Relevé du '+safe55(row.checked||'16/12/2026')+'</small></p>';
 }
 const fiveNotes = {
+ "Rétablir l’impôt sur la fortune en tenant compte de son impact climatique": "À fortune égale, deux personnes pourraient payer des montants différents. Par exemple, celle dont les placements financent des activités qui émettent davantage de gaz à effet de serre pourrait payer plus.",
  "Organiser un référendum sur la sortie de la France de l’OTAN": "Les électeurs voteraient pour rester dans cette alliance de défense ou pour la quitter.",
  "Exiger des normes de production équivalentes pour les produits importés dans les futurs accords commerciaux": "Quand des pays signent un nouvel accord pour échanger des marchandises, ils demanderaient que les produits achetés à l’étranger soient fabriqués selon des règles comparables à celles imposées aux producteurs locaux.",
  "Lancer un plan de cinq ans contre les doublons dans la dépense publique": "Un doublon, c’est par exemple deux services publics qui paient chacun pour réaliser la même étude. Le plan viserait à repérer et à réduire ces dépenses répétées sur cinq ans.",
@@ -807,7 +808,8 @@ const fiveNotes = {
 };
 function fiveLabel(label) {
  const note = fiveNotes[label];
- return safe55(label) + (note ? '<small class="five-note">('+safe55(note)+')</small>' : '');
+ const displayLabel = label === "Rétablir l’impôt sur la fortune en tenant compte de son impact climatique" ? "Rétablir un impôt sur les grandes fortunes qui tienne aussi compte de ce que financent les placements" : label;
+ return safe55(displayLabel) + (note ? ' <small class="five-note">('+safe55(note)+')</small>' : '');
 }
 function fivePick(x){
  const k=fiveState.page,v=fiveState.answers[k];
